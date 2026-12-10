@@ -1,0 +1,18 @@
+name: Embedded HIL Simulation CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  qemu-hil-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install ARM Toolchain & QEMU
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi qemu-system-arm
+      - name: Run Automated Firmware Simulation Suite
+        run: python3 tests/test_firmware_hil.py
